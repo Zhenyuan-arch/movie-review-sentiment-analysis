@@ -2,6 +2,13 @@
 
 An end-to-end Natural Language Processing (NLP) project comparing traditional machine learning, deep learning, and transformer-based approaches for binary sentiment classification on IMDb movie reviews.
 
+## Live Demo
+
+- [Interactive Streamlit Application](https://movie-review-sentiment-zhenyuan.streamlit.app/)
+- [Fine-tuned DistilBERT Model](https://huggingface.co/xiaoweijun/imdb-distilbert-sentiment)
+
+Try the interactive application to compare sentiment predictions from Logistic Regression, Bidirectional LSTM, and DistilBERT.
+
 ## Project Overview
 
 This project investigates the trade-off between predictive performance and computational efficiency across three sentiment classification models:
@@ -129,7 +136,7 @@ After restoring the required model weights and prediction data, launch the appli
 streamlit run app.py
 ```
 
-**Note:** The DistilBERT model weights and full prediction datasets are currently stored separately due to file size and data distribution considerations. The public repository does not yet contain all artifacts required to reproduce the complete application.
+**Note:** DistilBERT model weights are automatically downloaded from Hugging Face when local weights are unavailable. The application uses lightweight evaluation summaries instead of the full prediction dataset.
 
 ## Technologies Used
 
