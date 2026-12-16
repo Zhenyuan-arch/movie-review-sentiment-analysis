@@ -129,15 +129,25 @@ def load_models():
     lstm.eval()
 
     bert_path = BASE / "models/distilbert_best"
+    repo_id = "xiaoweijun/imdb-distilbert-sentiment"
+
+    if (bert_path / "model.safetensors").is_file():
+        model_source = str(bert_path)
+        local_only = True
+    else:
+        model_source = repo_id
+        local_only = False
 
     bert_tokenizer = AutoTokenizer.from_pretrained(
-        bert_path,
-        local_files_only=True
+        model_source,
+        local_files_only=local_only,
+        token=False
     )
 
     bert = AutoModelForSequenceClassification.from_pretrained(
-        bert_path,
-        local_files_only=True
+        model_source,
+        local_files_only=local_only,
+        token=False
     ).to(device)
 
     bert.eval()
@@ -473,33 +483,38 @@ def main():
 
         st.subheader("Shared Classification Errors")
 
-        predictions_path = (
-            BASE / "results/test_predictions.csv"
+        summary_path = (
+            BASE / "results/shared_error_summary.csv"
         )
 
-        if predictions_path.exists():
+        if summary_path.exists():
 
-            data = pd.read_csv(predictions_path)
+            summary = pd.read_csv(summary_path)
 
-            lr_ok = data["LR_Correct"]
-            lstm_ok = data["LSTM_Correct"]
-            bert_ok = data["DistilBERT_Correct"]
+            counts = summary.set_index(
+                "Metric"
+            )["Count"].to_dict()
 
             c1, c2, c3 = st.columns(3)
 
             c1.metric(
                 "All Models Correct",
-                f"{(lr_ok & lstm_ok & bert_ok).sum():,}"
+                f"{counts['All Models Correct']:,}"
             )
 
             c2.metric(
                 "All Models Incorrect",
-                f"{(~lr_ok & ~lstm_ok & ~bert_ok).sum():,}"
+                f"{counts['All Models Incorrect']:,}"
             )
 
             c3.metric(
                 "Only DistilBERT Correct",
-                f"{(~lr_ok & ~lstm_ok & bert_ok).sum():,}"
+                f"{counts['Only DistilBERT Correct']:,}"
+            )
+
+        else:
+            st.warning(
+                "Shared error summary is unavailable."
             )
 
         st.info(
