@@ -1,0 +1,2 @@
+Model,Split,Accuracy,Precision,Recall,F1-score,Training Time (s)
+Bidirectional LSTM,Validation,0.8496,0.8512861736334405,0.8472,0.8492381716118684,27.285382509231567

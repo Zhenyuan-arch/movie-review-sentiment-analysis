@@ -1,0 +1,2 @@
+Model,Split,Accuracy,Precision,Recall,F1-score,Training Time (s)
+Logistic Regression,Validation,0.9016,0.8949645948072384,0.91,0.9024196747322492,2.5349280834198
